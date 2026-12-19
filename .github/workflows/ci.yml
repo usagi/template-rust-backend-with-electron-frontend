@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry & build artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Check Rust formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy (pedantic)
+        run: cargo clippy --workspace --all-targets -- -D warnings -D clippy::pedantic
+
+      - name: Run Rust backend unit tests
+        run: cargo test --workspace
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build N-API v3 native addon & TypeScript definitions
+        run: npm run build:napi
+
+      - name: Type-check Renderer & Electron Main/Preload
+        run: npm run typecheck
+
+      - name: Run Frontend unit tests (Vitest)
+        run: npm run test:web
+
+      - name: Build production Renderer & Electron bundles
+        run: |
+          npm run build:web
+          npm run build:electron

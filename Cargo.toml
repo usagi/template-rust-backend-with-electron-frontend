@@ -1,2 +1,18 @@
 [workspace]
-members = [ "native", "native/backend", ]
+resolver = "3"
+members = [
+	"crates/backend",
+	"crates/napi-bridge",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+license = "MIT"
+authors = ["USAGI.NETWORK"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3

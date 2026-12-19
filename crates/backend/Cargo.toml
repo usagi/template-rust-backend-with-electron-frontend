@@ -1,0 +1,9 @@
+[package]
+name = "rust-electron-app-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+description = "Pure safe Rust business-logic core (zero FFI/Node dependencies)"

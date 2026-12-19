@@ -1,0 +1,20 @@
+[package]
+name = "rust-electron-app-napi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish = false
+description = "Thin Node-API (napi-rs v3) marshalling layer exposing the Rust backend to Electron"
+
+[lib]
+crate-type = ["cdylib"]
+
+[build-dependencies]
+napi-build = "2"
+
+[dependencies]
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-derive = "3"
+rust-electron-app-backend = { path = "../backend" }

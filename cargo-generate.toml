@@ -1,9 +1,18 @@
 [template]
-include = [
- "Cargo.toml",
- "package.json",
- "native/Cargo.toml",
- "native/backend/Cargo.toml",
- "native/src/lib.rs"
+cargo_generate_version = ">=0.20.0"
+# Disable Liquid parsing globally so React JSX `{{ ... }}`, GitHub Actions `${{ ... }}`,
+# and binary assets (`assets/icon.png`) are copied verbatim without escaping issues.
+include = []
+ignore = [
+	".cargo-generate",
+	"cargo-generate.toml",
+	"docs",
+	"node_modules",
+	"target",
+	"dist",
+	"dist-electron",
+	"release",
 ]
-exclude = [ "*.png" ]
+
+[hooks]
+post = [".cargo-generate/post-generate.rhai"]

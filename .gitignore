@@ -1,31 +1,18 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Rust / Cargo
+/target/
 
-# build dirs
-/target
-/dist
+# Generated N-API binaries & glue (rebuilt via `npm run build:napi`)
+/native/*.node
+/native/index.js
+/native/index.d.ts
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Node / Vite / Electron build outputs
+/node_modules/
+/dist/
+/dist-electron/
+/release/
 
-# testing
-/coverage
-
-# production
-/build
-
-# misc
+# OS / Editor
 .DS_Store
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-preload.error.log
-native/index.node
-native/artifacts.json
+Thumbs.db
+*.log
