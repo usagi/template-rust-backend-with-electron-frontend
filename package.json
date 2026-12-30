@@ -60,7 +60,7 @@
 	"overrides": {
 		"@electron/asar": "^4.3.4",
 		"@electron/universal": "^3.0.6",
-		"minimatch": "^11.0.18",
+		"minimatch": "^11.0.31",
 		"semver": "^7.8.6",
 		"tar": "^8.1.10"
 	},
